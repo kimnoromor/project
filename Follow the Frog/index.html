@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Follow the Frog Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .slide { display: none; height: 100vh; flex-direction: column; align-items: center; justify-content: center; text-align: center; p: 20px; }
+        .active { display: flex; }
+        .btn { background: #16a34a; color: white; padding: 15px 30px; border-radius: 50px; font-weight: bold; cursor: pointer; border: none; font-size: 1.2rem; margin: 5px; }
+        .btn:hover { background: #15803d; transform: scale(1.05); transition: 0.2s; }
+        .btn-alt { background: #475569; } /* Gray for the skip button */
+        .opt { background: #f1f5f9; color: #1e293b; padding: 15px; margin: 10px; border-radius: 12px; cursor: pointer; width: 80%; max-width: 400px; border: 2px solid #cbd5e1; }
+    </style>
+</head>
+<body class="bg-slate-900 text-white font-sans">
+
+    <div id="s1" class="slide active bg-green-900">
+        <h1 class="text-5xl font-bold mb-6 text-green-400 uppercase">Let's Discuss</h1>
+        <p class="text-2xl mb-10 italic">"What is your interpretation of 'Follow the Frog'?"</p>
+        <div class="flex flex-col gap-4">
+            <button onclick="next('s2')" class="btn">Start Lesson (Next) →</button>
+            <button onclick="next('poster-prompt')" class="btn btn-alt text-sm">Skip directly to Poster Challenge 🎨</button>
+        </div>
+    </div>
+
+    <div id="s2" class="slide bg-white text-slate-900">
+        <h2 class="text-4xl font-bold text-green-700 mb-6">The Sports Metric ⚽</h2>
+        <p class="text-2xl mb-4 text-center">The rainforest is destroyed at a rate of:</p>
+        <div class="bg-blue-600 text-white p-8 rounded-2xl text-4xl font-bold mb-6 shadow-xl">
+            1 Football Field every 78 seconds!
+        </div>
+        [cite_start]<p class="text-xl">We use <b>Sports</b> units to measure the planet. [cite: 4]</p>
+        <button onclick="next('q1')" class="btn mt-10">Next</button>
+    </div>
+
+    <div id="quiz-box"></div>
+
+    <div id="choice" class="slide bg-slate-800">
+        <h2 class="text-4xl font-bold mb-10 text-green-400">Quiz Complete!</h2>
+        <p class="text-2xl mb-12">Do we have time for the Creative Challenge?</p>
+        <div class="flex gap-4">
+            <button onclick="next('poster-prompt')" class="btn px-10">Next (Poster Prompt)</button>
+            <button onclick="next('end')" class="btn bg-slate-600 px-10">Next (Finish)</button>
+        </div>
+    </div>
+
+    <div id="poster-prompt" class="slide bg-green-800 p-6">
+        <h2 class="text-5xl font-black mb-8 text-yellow-300 uppercase italic">Poster Challenge! 🎨</h2>
+        <p class="text-2xl mb-8 max-w-3xl font-semibold italic">Can you design a poster with a strong slogan to save the environment?</p>
+        
+        <div class="bg-white text-slate-900 p-8 rounded-3xl shadow-2xl max-w-3xl w-full text-left">
+            <h3 class="text-2xl font-bold text-green-700 mb-4 italic underline">Slogan Examples:</h3>
+            <ul class="space-y-4 text-xl">
+                <li>🐸 <strong>"Follow the Frog to ensure our future!"</strong></li>
+                <li>⚽ <strong>"Don't let us lose 1 football field every 78 seconds!"</strong></li>
+                <li>🧵 <strong>"Stop the world from falling apart at the seams!"</strong></li>
+                <li>✅ <strong>"She does her part, do you do yours?"</strong></li>
+            </ul>
+        </div>
+        
+        <p class="mt-8 text-xl text-green-200 italic">Use your worksheet and the "Life Skills" from your book!</p>
+        <button onclick="next('end')" class="btn mt-8">Next</button>
+    </div>
+
+    <div id="end" class="slide bg-black">
+        <h1 class="text-6xl font-bold text-green-500 italic">WELL DONE! 🌟</h1>
+        <button onclick="location.reload()" class="mt-10 text-slate-400 underline italic">Restart Presentation</button>
+    </div>
+
+    <script>
+        const data = [
+            { q: "What does 'staggering' mean?", a: "Deeply shocking", b: "Very slow", c: "a" },
+            { q: "What is a 'deforester'?", a: "Plants trees", b: "Destroys forests", c: "b" },
+            { q: "Meaning of 'falling apart at the seams'?", a: "Collapsing", b: "Healthy", c: "a" },
+            { q: "What does 'apathetic' mean?", a: "Feeling excited", b: "Showing no interest", c: "b" },
+            { q: "An 'equivalent' is something that is...", a: "Equal", b: "Different", c: "a" },
+            { q: "What is a 'cliché'?", a: "New idea", b: "Overused expression", c: "b" },
+            { q: "To 'summon' means to...", a: "Call for / gather", b: "Run away", c: "a" },
+            { q: "What are 'resistant forces'?", a: "Group that fights back", b: "People who give up", c: "a" },
+            { q: "To 'conserve' water means to...", a: "Waste it", b: "Protect or save it", c: "b" },
+            { q: "What is a 'tribe'?", a: "Social group of people", b: "Type of car", c: "a" },
+            { q: "To 'ingratiate' yourself means to...", a: "Make someone like you", b: "Be mean", c: "a" },
+            { q: "What is 'humanity'?", a: "All human beings", b: "Robots", c: "a" },
+            { q: "To 'ensure' something means to...", a: "Make certain", b: "Hope", c: "a" },
+            { q: "A 'revolution' wants...", a: "Change", b: "Nothing", c: "a" },
+            { q: "What is 'charity'?", a: "Business", b: "Helping others", c: "b" },
+            { q: "To 'coordinate' means to...", a: "Organize together", b: "Work alone", c: "a" },
+            { q: "An 'apocalyptic' battle is...", a: "Small", b: "World-ending", c: "b" },
+            { q: "An 'occasional distraction' happens...", a: "Sometimes", b: "Never", c: "a" },
+            { q: "To 'save' something means to...", a: "Keep safe", b: "Destroy", c: "a" },
+            { q: "To 'quit' a job means to...", a: "Start", b: "Stop", c: "b" }
+        ];
+
+        const box = document.getElementById('quiz-box');
+        data.forEach((d, i) => {
+            const nextID = (i === 19) ? 'choice' : 'q' + (i + 2);
+            const div = document.createElement('div');
+            div.id = 'q' + (i + 1);
+            div.className = 'slide bg-slate-800';
+            div.innerHTML = `
+                <h2 class="text-xl text-green-400 mb-4 font-bold">Question ${i+1}/20</h2>
+                <p class="text-3xl font-bold mb-8 italic">"${d.q}"</p>
+                <button class="opt" onclick="this.style.background='#22c55e'; document.getElementById('b${i}').style.display='block'">${d.a}</button>
+                <button class="opt" onclick="this.style.background='#22c55e'; document.getElementById('b${i}').style.display='block'">${d.b}</button>
+                <button id="b${i}" onclick="next('${nextID}')" class="btn mt-10" style="display:none">Next</button>
+            `;
+            box.appendChild(div);
+        });
+
+        function next(id) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+    </script>
+</body>
+</html>
